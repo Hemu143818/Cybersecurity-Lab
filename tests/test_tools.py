@@ -71,3 +71,46 @@ class TestFileIntegrity(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+import cipher_tool
+import dns_lookup
+import http_headers
+import url_safety
+
+
+class TestCipherTool(unittest.TestCase):
+    def test_base64_roundtrip(self):
+        encoded = cipher_tool.run("base64-encode", "hello")
+        self.assertEqual(cipher_tool.run("base64-decode", encoded), "hello")
+
+    def test_caesar_decode(self):
+        self.assertEqual(
+            cipher_tool.run("caesar", "khoor", shift=3, decode=True), "hello")
+
+    def test_rot13(self):
+        self.assertEqual(cipher_tool.run("rot13", "uryyb"), "hello")
+
+
+class TestUrlSafety(unittest.TestCase):
+    def test_phishing_indicators(self):
+        warnings = url_safety.check("http://192.168.1.1/login-verify")
+        self.assertGreaterEqual(len(warnings), 2)
+
+    def test_clean_url(self):
+        self.assertEqual(url_safety.check("https://example.com"), [])
+
+
+class TestHttpHeaders(unittest.TestCase):
+    def test_grade(self):
+        present, missing = http_headers.grade(
+            {"Strict-Transport-Security": "max-age=31536000"})
+        self.assertIn("Strict-Transport-Security", present)
+        self.assertIn("Content-Security-Policy", missing)
+
+
+class TestDnsLookup(unittest.TestCase):
+    def test_localhost(self):
+        lines = dns_lookup.lookup("localhost")
+        self.assertTrue(any("127.0.0.1" in line or "::1" in line
+                            for line in lines))

@@ -19,6 +19,14 @@ internships. Every tool uses only the Python standard library.
 | `tools/hash_identifier.py` | Recognising common hash formats by length/charset | `python tools/hash_identifier.py <hash>` |
 | `tools/log_analyzer.py` | Spotting repeated failed logins in auth logs | `python tools/log_analyzer.py sample.log` |
 | `tools/file_integrity.py` | SHA-256 manifests to detect file tampering | `python tools/file_integrity.py create ./data` |
+| `tools/http_headers.py` | HTTP security headers (HSTS, CSP, clickjacking) | `python tools/http_headers.py https://example.com` |
+| `tools/ssl_checker.py` | TLS certificate expiry and issuer | `python tools/ssl_checker.py example.com` |
+| `tools/dns_lookup.py` | DNS and reverse-DNS lookups | `python tools/dns_lookup.py example.com` |
+| `tools/url_safety.py` | Offline phishing-indicator checks for URLs | `python tools/url_safety.py "<url>"` |
+| `tools/cipher_tool.py` | Base64 / hex / ROT13 / Caesar for CTF practice | `python tools/cipher_tool.py rot13 "uryyb"` |
+
+**Full step-by-step usage guide for every tool:**
+[docs/USAGE.md](docs/USAGE.md) (English + Roman Telugu explanations).
 
 ## Quick start
 
@@ -56,7 +64,9 @@ document each challenge you solve.
 - [x] Hash format identifier
 - [x] Failed-login log analyzer
 - [x] File integrity checker (SHA-256 manifests)
-- [ ] HTTP security-header checker
+- [x] HTTP security-header checker
+- [x] SSL certificate checker, DNS lookup, URL safety checker, cipher tool
+- [x] Step-by-step usage guide for every tool (docs/USAGE.md)
 - [ ] Subdomain enumeration for domains you own
 - [ ] CTF write-ups
 
