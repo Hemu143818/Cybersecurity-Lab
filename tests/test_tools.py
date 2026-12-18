@@ -114,3 +114,15 @@ class TestDnsLookup(unittest.TestCase):
         lines = dns_lookup.lookup("localhost")
         self.assertTrue(any("127.0.0.1" in line or "::1" in line
                             for line in lines))
+
+
+import subdomain_finder
+
+
+class TestSubdomainFinder(unittest.TestCase):
+    def test_resolve_localhost(self):
+        self.assertIsNotNone(subdomain_finder.resolve("localhost"))
+
+    def test_common_wordlist(self):
+        self.assertIn("www", subdomain_finder.COMMON_SUBDOMAINS)
+        self.assertIn("api", subdomain_finder.COMMON_SUBDOMAINS)

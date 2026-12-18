@@ -24,6 +24,7 @@ internships. Every tool uses only the Python standard library.
 | `tools/dns_lookup.py` | DNS and reverse-DNS lookups | `python tools/dns_lookup.py example.com` |
 | `tools/url_safety.py` | Offline phishing-indicator checks for URLs | `python tools/url_safety.py "<url>"` |
 | `tools/cipher_tool.py` | Base64 / hex / ROT13 / Caesar for CTF practice | `python tools/cipher_tool.py rot13 "uryyb"` |
+| `tools/subdomain_finder.py` | Common-subdomain discovery for domains you own | `python tools/subdomain_finder.py example.com` |
 
 **Full step-by-step usage guide for every tool:**
 [docs/USAGE.md](docs/USAGE.md) (English + Roman Telugu explanations).
@@ -67,8 +68,8 @@ document each challenge you solve.
 - [x] HTTP security-header checker
 - [x] SSL certificate checker, DNS lookup, URL safety checker, cipher tool
 - [x] Step-by-step usage guide for every tool (docs/USAGE.md)
-- [ ] Subdomain enumeration for domains you own
-- [ ] CTF write-ups
+- [x] Subdomain enumeration for domains you own
+- [x] CTF write-ups (see docs/ctf-writeups/)
 
 ## License
 

@@ -186,6 +186,32 @@ python tools/cipher_tool.py caesar "khoor" --shift 3 --decode
 
 ---
 
+## 11. Subdomain Finder — `tools/subdomain_finder.py`
+
+**What / Enti:** Nee own domain ki `www`, `mail`, `api`, `dev` lanti common
+subdomains unnaya leda ani check chesthundi. Marchipoyina old dev/test
+sites hackers ki easy target, andhuke check cheyyali.
+
+```bash
+python tools/subdomain_finder.py example.com
+
+# Nee own wordlist use cheyyali ante
+python tools/subdomain_finder.py example.com --wordlist my-words.txt
+```
+
+**Output artham:** Kanipinchina prathi subdomain review cheyyi.
+Avsaram leni old sites close cheyyi. Permission leni domains meeda run cheyyaku.
+
+---
+
+## CTF Write-ups — `docs/ctf-writeups/`
+
+Solve chesina challenges notes ikkada unnayi: Base64, Caesar cipher,
+phishing link spotting. Kotta challenge solve chesinappudu
+`docs/ctf-notes-template.md` use chesi ikkada add cheyyi.
+
+---
+
 ## Run the tests
 
 Anni tools correct ga pani chesthunnaya ani check cheyyadaniki:
