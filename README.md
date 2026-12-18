@@ -51,6 +51,13 @@ cybersecurity-lab/
 └── README.md
 ```
 
+## Hacking step-by-step guide
+
+Start here: **[docs/hacking/](docs/hacking/README.md)** — 10 steps from
+networking basics to camera/IoT security, Wi-Fi, web, cloud and CTFs.
+Each step folder has 2 files: `01-tools.md` (tools list) and
+`02-create-and-use.md` (how to create the tool and use it in your lab).
+
 ## Learning path
 
 See [docs/learning-roadmap.md](docs/learning-roadmap.md) for a step-by-step
